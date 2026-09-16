@@ -2,8 +2,6 @@
 
 **ColorApocalypse** is a Minecraft mod (Forge, Fabric/Quilt, NeoForge) that turns survival into a chaotic and unpredictable challenge: the world progressively loses its colors, and each color that disappears causes the instant destruction of everything associated with it blocks, mobs, and item drops.
 
-> ⚠️ The mod is functional and playable, but still being tuned and expanded.
-
 ## The concept: the experience wheel
 
 The mod repurposes the experience (XP) bar into a **color wheel**:
@@ -73,3 +71,6 @@ gradle -p neoforge build
 ```
 
 Requires Gradle 9.7+ and a JDK 17+ to run Gradle itself (the mod targets Java 25). The Fabric and NeoForge builds specifically need Gradle running on a JDK 25.
+
+## Disclosures Contains AI-generated content
+AI-generated text for translations from DeepL
