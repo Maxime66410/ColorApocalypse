@@ -2,7 +2,7 @@
  * File: ColorApocalypseNeoForge.java
  * Author: Maxime66410
  * Created: 2026-08-27
- * Last Modified: 2026-08-27
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.neoforge;
 
@@ -15,9 +15,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -61,18 +61,18 @@ public class ColorApocalypseNeoForge {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> ClientRouletteState.tick());
 
-            NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre event) -> {
-                if (event.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL) && ClientRouletteState.isSpinning()) {
+            NeoForge.EVENT_BUS.addListener((RenderHudLayerEvent.Pre event) -> {
+                if (event.getName().equals(VanillaHudLayers.EXPERIENCE_LEVEL) && ClientRouletteState.isSpinning()) {
                     event.setCanceled(true);
                 }
             });
 
-            modEventBus.addListener((RegisterGuiLayersEvent event) ->
-                event.registerAbove(VanillaGuiLayers.EXPERIENCE_LEVEL,
+            modEventBus.addListener((RegisterHudLayersEvent event) ->
+                event.registerAbove(VanillaHudLayers.EXPERIENCE_LEVEL,
                     Identifier.fromNamespaceAndPath(Colorapocalypse.MODID, "roulette_bar"),
-                    (graphics, deltaTracker) -> {
+                    graphics -> {
                         if (ClientRouletteState.isSpinning()) {
-                            RouletteBarLayer.draw(graphics, deltaTracker);
+                            RouletteBarLayer.draw(graphics);
                         }
                     }));
         }

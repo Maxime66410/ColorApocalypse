@@ -2,7 +2,7 @@
  * File: ColorApocalypseForge.java
  * Author: Maxime66410
  * Created: 2026-08-27
- * Last Modified: 2026-08-27
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.forge;
 
@@ -75,7 +75,7 @@ public class ColorApocalypseForge {
                 layers.addWithCondition(
                     ForgeLayeredDraw.HOTBAR_AND_DECOS,
                     Identifier.fromNamespaceAndPath(Colorapocalypse.MODID, "roulette_bar"),
-                    RouletteBarLayer::draw,
+                    (graphics, deltaTracker) -> RouletteBarLayer.draw(graphics),
                     ClientRouletteState::isSpinning
                 );
             });

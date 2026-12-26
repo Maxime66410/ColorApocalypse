@@ -7,12 +7,14 @@
 package org.furranystudio.colorapocalypse.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.DyeColor;
@@ -34,7 +36,7 @@ public final class ColorApocalypseCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             Commands.literal("colorapocalypse")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("start")
                     .executes(ColorApocalypseCommand::runStart))
                 .then(destroyCommand())
@@ -46,9 +48,10 @@ public final class ColorApocalypseCommand {
                     .executes(ColorApocalypseCommand::runPause))
                 .then(Commands.literal("settings")
                     .executes(ColorApocalypseCommand::runSettingsList)
-                    .then(Commands.argument("parameter", StringArgumentType.word())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(SettingsRegistry.names(), builder))
-                        .then(Commands.argument("value", StringArgumentType.word())
+                    .then(Commands.argument("parameter", StringArgument.word())
+                        .suggests(SuggestionProviders.serverOnly((server, ctx, builder) ->
+                            SuggestionContext.suggest(SettingsRegistry.names(), builder)))
+                        .then(Commands.argument("value", StringArgument.word())
                             .executes(ColorApocalypseCommand::runSettings))))
         );
     }
@@ -120,8 +123,8 @@ public final class ColorApocalypseCommand {
     }
 
     private static int runSettings(CommandContext<CommandSourceStack> context) {
-        String parameter = StringArgumentType.getString(context, "parameter");
-        String value = StringArgumentType.getString(context, "value");
+        String parameter = StringArgument.getString(context, "parameter");
+        String value = StringArgument.getString(context, "value");
 
         SettingsRegistry.Setting setting = SettingsRegistry.get(parameter);
         if (setting == null) {

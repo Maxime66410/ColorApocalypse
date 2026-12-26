@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    // MC 26.3 ships unobfuscated - no mappings dependency needed at all (official names ARE
+    // MC 26.4 ships unobfuscated - no mappings dependency needed at all (official names ARE
     // the runtime names), unlike pre-26.1 Fabric mod setups.
     minecraft "com.mojang:minecraft:${minecraft_version}"
 

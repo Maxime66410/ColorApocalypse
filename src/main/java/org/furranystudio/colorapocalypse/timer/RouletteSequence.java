@@ -22,6 +22,7 @@ import org.furranystudio.colorapocalypse.Config;
 import org.furranystudio.colorapocalypse.color.ColorPoolData;
 import org.furranystudio.colorapocalypse.color.CushionDestroyer;
 import org.furranystudio.colorapocalypse.color.DestructionQueue;
+import org.furranystudio.colorapocalypse.color.DyeTextColors;
 import org.furranystudio.colorapocalypse.color.InventoryItemDestroyer;
 import org.furranystudio.colorapocalypse.color.ItemDestroyer;
 import org.furranystudio.colorapocalypse.color.MobDestroyer;
@@ -166,7 +167,7 @@ public final class RouletteSequence {
         players.broadcastAll(new ClientboundSetTitlesAnimationPacket(5, 60, 20));
         players.broadcastAll(new ClientboundSetTitleTextPacket(
             Component.translatable("color.minecraft." + color.getName())
-                .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(color.getTextColor())))));
+                .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(DyeTextColors.get(color))))));
         players.broadcastAll(new ClientboundSetSubtitleTextPacket(
             Component.translatable("colorapocalypse.reveal.subtitle")));
         SoundBroadcaster.playToAll(server, ModSounds.ROULETTE_REVEAL, SoundSource.MASTER, 1f, 1f);

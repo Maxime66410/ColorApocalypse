@@ -146,7 +146,7 @@ public final class ColorBlockRegistry {
         DyeColor best = DyeColor.WHITE;
         double bestDistance = Double.MAX_VALUE;
         for (DyeColor color : DyeColor.values()) {
-            float[] candidateHsv = toHsv(color.getMapColor().calculateARGBColor(MapColor.Brightness.NORMAL));
+            float[] candidateHsv = toHsv(MapColor.DYE_TO_DEFAULT_COLOR.pick(color).calculateARGBColor(MapColor.Brightness.NORMAL));
             double distance = hsvDistanceSquared(targetHsv, candidateHsv);
             if (distance < bestDistance) {
                 bestDistance = distance;

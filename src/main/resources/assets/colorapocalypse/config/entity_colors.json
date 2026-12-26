@@ -5,7 +5,7 @@
   "orange": ["minecraft:blaze", "minecraft:camel", "minecraft:copper_golem", "minecraft:fox",
     "minecraft:magma_cube", "minecraft:nautilus", "minecraft:strider"],
   "magenta": [],
-  "light_blue": ["minecraft:allay", "minecraft:breeze", "minecraft:stray"],
+  "light_blue": ["minecraft:allay", "minecraft:breeze", "minecraft:frostbite", "minecraft:stray"],
   "yellow": ["minecraft:bee", "minecraft:ocelot", "minecraft:pufferfish", "minecraft:sulfur_cube"],
   "lime": ["minecraft:guardian", "minecraft:slime"],
   "pink": ["minecraft:axolotl", "minecraft:hoglin", "minecraft:pig", "minecraft:piglin",

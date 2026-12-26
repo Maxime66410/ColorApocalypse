@@ -2,7 +2,7 @@
  * File: ClientRouletteState.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.client;
 
@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.DyeColor;
+import org.furranystudio.colorapocalypse.color.DyeTextColors;
 import org.furranystudio.colorapocalypse.timer.SpinTiming;
 
 import java.util.Random;
@@ -78,6 +79,6 @@ public final class ClientRouletteState {
     private static void setCurrentColor(DyeColor color) {
         currentColor = color;
         Minecraft.getInstance().gui.hud.setTitle(Component.translatable("color.minecraft." + color.getName())
-            .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(color.getTextColor()))));
+            .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(DyeTextColors.get(color)))));
     }
 }
