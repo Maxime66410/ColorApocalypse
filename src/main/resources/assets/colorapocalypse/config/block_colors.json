@@ -94,7 +94,13 @@
     "minecraft:azure_bluet",
     "minecraft:white_tulip",
     "minecraft:oxeye_daisy",
-    "minecraft:lily_of_the_valley"
+    "minecraft:lily_of_the_valley",
+    "minecraft:white_concrete_slab",
+    "minecraft:white_concrete_stairs",
+    "minecraft:white_wool_slab",
+    "minecraft:white_wool_stairs",
+    "minecraft:white_stained_glass_pane",
+    "minecraft:birch_button"
   ],
   "orange": [
     "minecraft:acacia_planks",
@@ -179,7 +185,16 @@
     "minecraft:orange_banner",
     "minecraft:orange_wall_banner",
     "minecraft:orange_tulip",
-    "minecraft:torchflower"
+    "minecraft:torchflower",
+    "minecraft:orange_concrete_slab",
+    "minecraft:orange_concrete_stairs",
+    "minecraft:orange_poplar_leaves",
+    "minecraft:orange_wool_slab",
+    "minecraft:orange_wool_stairs",
+    "minecraft:poplar_sapling",
+    "minecraft:shelf_mushroom",
+    "minecraft:orange_stained_glass_pane",
+    "minecraft:acacia_button"
   ],
   "magenta": [
     "minecraft:magenta_bed",
@@ -196,7 +211,12 @@
     "minecraft:magenta_concrete_powder",
     "minecraft:magenta_candle",
     "minecraft:magenta_banner",
-    "minecraft:magenta_wall_banner"
+    "minecraft:magenta_wall_banner",
+    "minecraft:magenta_concrete_slab",
+    "minecraft:magenta_concrete_stairs",
+    "minecraft:magenta_wool_slab",
+    "minecraft:magenta_wool_stairs",
+    "minecraft:magenta_stained_glass_pane"
   ],
   "light_blue": [
     "minecraft:lapis_block",
@@ -216,7 +236,12 @@
     "minecraft:light_blue_candle",
     "minecraft:light_blue_banner",
     "minecraft:light_blue_wall_banner",
-    "minecraft:blue_orchid"
+    "minecraft:blue_orchid",
+    "minecraft:light_blue_concrete_slab",
+    "minecraft:light_blue_concrete_stairs",
+    "minecraft:light_blue_wool_slab",
+    "minecraft:light_blue_wool_stairs",
+    "minecraft:light_blue_stained_glass_pane"
   ],
   "yellow": [
     "minecraft:bamboo_planks",
@@ -281,7 +306,14 @@
     "minecraft:suspicious_sand",
     "minecraft:dandelion",
     "minecraft:golden_dandelion",
-    "minecraft:sunflower"
+    "minecraft:sunflower",
+    "minecraft:straw_bed",
+    "minecraft:yellow_concrete_slab",
+    "minecraft:yellow_concrete_stairs",
+    "minecraft:yellow_poplar_leaves",
+    "minecraft:yellow_wool_slab",
+    "minecraft:yellow_wool_stairs",
+    "minecraft:yellow_stained_glass_pane"
   ],
   "lime": [
     "minecraft:oak_sapling",
@@ -343,7 +375,12 @@
     "minecraft:small_dripleaf",
     "minecraft:firefly_bush",
     "minecraft:lime_banner",
-    "minecraft:lime_wall_banner"
+    "minecraft:lime_wall_banner",
+    "minecraft:lime_concrete_slab",
+    "minecraft:lime_concrete_stairs",
+    "minecraft:lime_wool_slab",
+    "minecraft:lime_wool_stairs",
+    "minecraft:lime_stained_glass_pane"
   ],
   "pink": [
     "minecraft:cherry_sapling",
@@ -386,7 +423,12 @@
     "minecraft:pink_wall_banner",
     "minecraft:pink_tulip",
     "minecraft:pink_petals",
-    "minecraft:spore_blossom"
+    "minecraft:spore_blossom",
+    "minecraft:pink_concrete_slab",
+    "minecraft:pink_concrete_stairs",
+    "minecraft:pink_wool_slab",
+    "minecraft:pink_wool_stairs",
+    "minecraft:pink_stained_glass_pane"
   ],
   "gray": [
     "minecraft:stone_button",
@@ -518,7 +560,12 @@
     "minecraft:trial_spawner",
     "minecraft:vault",
     "minecraft:gray_banner",
-    "minecraft:gray_wall_banner"
+    "minecraft:gray_wall_banner",
+    "minecraft:gray_concrete_slab",
+    "minecraft:gray_concrete_stairs",
+    "minecraft:gray_wool_slab",
+    "minecraft:gray_wool_stairs",
+    "minecraft:gray_stained_glass_pane"
   ],
   "light_gray": [
     "minecraft:pale_oak_sapling",
@@ -572,7 +619,29 @@
     "minecraft:pale_hanging_moss",
     "minecraft:closed_eyeblossom",
     "minecraft:light_gray_banner",
-    "minecraft:light_gray_wall_banner"
+    "minecraft:light_gray_wall_banner",
+    "minecraft:light_gray_concrete_slab",
+    "minecraft:light_gray_concrete_stairs",
+    "minecraft:light_gray_wool_slab",
+    "minecraft:light_gray_wool_stairs",
+    "minecraft:poplar_door",
+    "minecraft:poplar_fence",
+    "minecraft:poplar_fence_gate",
+    "minecraft:poplar_hanging_sign",
+    "minecraft:poplar_log",
+    "minecraft:poplar_planks",
+    "minecraft:poplar_pressure_plate",
+    "minecraft:poplar_shelf",
+    "minecraft:poplar_sign",
+    "minecraft:poplar_slab",
+    "minecraft:poplar_stairs",
+    "minecraft:poplar_trapdoor",
+    "minecraft:poplar_wall_hanging_sign",
+    "minecraft:poplar_wall_sign",
+    "minecraft:stripped_poplar_log",
+    "minecraft:stripped_poplar_wood",
+    "minecraft:light_gray_stained_glass_pane",
+    "minecraft:poplar_button"
   ],
   "cyan": [
     "minecraft:warped_button",
@@ -673,7 +742,12 @@
     "minecraft:waxed_oxidized_lightning_rod",
     "minecraft:verdant_froglight",
     "minecraft:cyan_banner",
-    "minecraft:cyan_wall_banner"
+    "minecraft:cyan_wall_banner",
+    "minecraft:cyan_concrete_slab",
+    "minecraft:cyan_concrete_stairs",
+    "minecraft:cyan_wool_slab",
+    "minecraft:cyan_wool_stairs",
+    "minecraft:cyan_stained_glass_pane"
   ],
   "purple": [
     "minecraft:purple_bed",
@@ -704,7 +778,12 @@
     "minecraft:purple_banner",
     "minecraft:purple_wall_banner",
     "minecraft:allium",
-    "minecraft:lilac"
+    "minecraft:lilac",
+    "minecraft:purple_concrete_slab",
+    "minecraft:purple_concrete_stairs",
+    "minecraft:purple_wool_slab",
+    "minecraft:purple_wool_stairs",
+    "minecraft:purple_stained_glass_pane"
   ],
   "blue": [
     "minecraft:water",
@@ -729,7 +808,12 @@
     "minecraft:frogspawn",
     "minecraft:blue_banner",
     "minecraft:blue_wall_banner",
-    "minecraft:cornflower"
+    "minecraft:cornflower",
+    "minecraft:blue_concrete_slab",
+    "minecraft:blue_concrete_stairs",
+    "minecraft:blue_wool_slab",
+    "minecraft:blue_wool_stairs",
+    "minecraft:blue_stained_glass_pane"
   ],
   "brown": [
     "minecraft:dirt",
@@ -743,8 +827,6 @@
     "minecraft:jungle_button",
     "minecraft:dark_oak_planks",
     "minecraft:dark_oak_button",
-    "minecraft:birch_button",
-    "minecraft:acacia_button",
     "minecraft:oak_log",
     "minecraft:spruce_log",
     "minecraft:jungle_log",
@@ -901,7 +983,13 @@
     "minecraft:hanging_roots",
     "minecraft:rooted_dirt",
     "minecraft:brown_banner",
-    "minecraft:brown_wall_banner"
+    "minecraft:brown_wall_banner",
+    "minecraft:brown_concrete_slab",
+    "minecraft:brown_concrete_stairs",
+    "minecraft:brown_wool_slab",
+    "minecraft:brown_wool_stairs",
+    "minecraft:poplar_wood",
+    "minecraft:brown_stained_glass_pane"
   ],
   "green": [
     "minecraft:mangrove_leaves",
@@ -927,7 +1015,12 @@
     "minecraft:moss_carpet",
     "minecraft:moss_block",
     "minecraft:green_banner",
-    "minecraft:green_wall_banner"
+    "minecraft:green_wall_banner",
+    "minecraft:green_concrete_slab",
+    "minecraft:green_concrete_stairs",
+    "minecraft:green_wool_slab",
+    "minecraft:green_wool_stairs",
+    "minecraft:green_stained_glass_pane"
   ],
   "red": [
     "minecraft:crimson_button",
@@ -1044,7 +1137,14 @@
     "minecraft:granite_wall",
     "minecraft:poppy",
     "minecraft:red_tulip",
-    "minecraft:rose_bush"
+    "minecraft:rose_bush",
+    "minecraft:red_concrete_slab",
+    "minecraft:red_concrete_stairs",
+    "minecraft:red_poplar_leaves",
+    "minecraft:red_shrub",
+    "minecraft:red_wool_slab",
+    "minecraft:red_wool_stairs",
+    "minecraft:red_stained_glass_pane"
   ],
   "black": [
     "minecraft:polished_blackstone_button",
@@ -1091,6 +1191,11 @@
     "minecraft:smooth_basalt",
     "minecraft:black_banner",
     "minecraft:black_wall_banner",
-    "minecraft:wither_rose"
+    "minecraft:wither_rose",
+    "minecraft:black_concrete_slab",
+    "minecraft:black_concrete_stairs",
+    "minecraft:black_wool_slab",
+    "minecraft:black_wool_stairs",
+    "minecraft:black_stained_glass_pane"
   ]
 }

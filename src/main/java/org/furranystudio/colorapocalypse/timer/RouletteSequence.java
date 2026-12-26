@@ -2,7 +2,7 @@
  * File: RouletteSequence.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.timer;
 
@@ -20,6 +20,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.DyeColor;
 import org.furranystudio.colorapocalypse.Config;
 import org.furranystudio.colorapocalypse.color.ColorPoolData;
+import org.furranystudio.colorapocalypse.color.CushionDestroyer;
 import org.furranystudio.colorapocalypse.color.DestructionQueue;
 import org.furranystudio.colorapocalypse.color.InventoryItemDestroyer;
 import org.furranystudio.colorapocalypse.color.ItemDestroyer;
@@ -155,6 +156,7 @@ public final class RouletteSequence {
     private static void reveal(MinecraftServer server) {
         DyeColor color = drawnColor;
         int chunkCount = DestructionQueue.start(color, server);
+        CushionDestroyer.destroy(color, server);
         int mobsKilled = Config.MOB_KILL_ENABLED.get() ? MobDestroyer.kill(color, server) : 0;
         int itemsDestroyed = Config.ITEM_DESTROY_ENABLED.get() ? ItemDestroyer.destroy(color, server) : 0;
         int inventoryItemsDestroyed = Config.INVENTORY_ITEM_DESTROY_ENABLED.get()

@@ -1,5 +1,5 @@
 plugins {
-    id 'net.neoforged.moddev' version '2.0.144'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 group = mod_group_id
@@ -9,7 +9,7 @@ base {
     archivesName = "${mod_id}-neoforge"
 }
 
-// Mojang ships Java 25 to end users in 26.2, so the mod should target Java 25.
+// Mojang ships Java 25 to end users in 26.3, so the mod should target Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // The actual code lives in ../src, shared with the Forge/Fabric builds - only the loader-specific

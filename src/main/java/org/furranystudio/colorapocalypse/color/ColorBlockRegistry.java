@@ -2,7 +2,7 @@
  * File: ColorBlockRegistry.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
@@ -48,30 +48,24 @@ public final class ColorBlockRegistry {
             BLOCKS_BY_COLOR.put(color, new ArrayList<>());
         }
 
-        Map<Block, DyeColor> guessedColorByBlock = new LinkedHashMap<>();
-        for (Block block : BuiltInRegistries.BLOCK) {
-            MapColor mapColor = resolveMapColor(block);
-            if (mapColor == null || mapColor == MapColor.NONE) {
-                continue;
-            }
-            guessedColorByBlock.put(block, closestDyeColor(mapColor));
-        }
-
         BlockColorOverrides overrides = BlockColorOverrides.load();
 
         Map<String, DyeColor> newBlocks = new TreeMap<>();
         Map<String, String> divergences = new TreeMap<>();
 
-        for (Map.Entry<Block, DyeColor> entry : guessedColorByBlock.entrySet()) {
-            Block block = entry.getKey();
-            DyeColor guessed = entry.getValue();
+        for (Block block : BuiltInRegistries.BLOCK) {
+            // null for blocks without a map color (buttons, glass panes...), only the JSON can color those
+            DyeColor guessed = guessColor(block);
             String blockId = String.valueOf(BuiltInRegistries.BLOCK.getKey(block));
 
             DyeColor override = overrides.get(blockId);
             DyeColor finalColor = override != null ? override : guessed;
+            if (finalColor == null) {
+                continue;
+            }
             if (override == null) {
                 newBlocks.put(blockId, guessed);
-            } else if (override != guessed) {
+            } else if (guessed != null && override != guessed) {
                 divergences.put(blockId, "json=" + override.getName() + ", guess=" + guessed.getName());
             }
             BLOCKS_BY_COLOR.get(finalColor).add(block);
@@ -119,6 +113,11 @@ public final class ColorBlockRegistry {
             Colorapocalypse.LOGGER.warn("[ColorApocalypse] {} new block(s) and {} divergence(s) vs block_colors.json, see {}",
                 newBlocks.size(), divergences.size(), REPORT_PATH);
         }
+    }
+
+    private static DyeColor guessColor(Block block) {
+        MapColor mapColor = resolveMapColor(block);
+        return mapColor == null || mapColor == MapColor.NONE ? null : closestDyeColor(mapColor);
     }
 
     private static MapColor resolveMapColor(Block block) {
