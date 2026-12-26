@@ -148,13 +148,13 @@ public final class RouletteSequence {
         }
 
         if (ticksInPhase >= SPIN_TICKS) {
-            reveal(server);
+            reveal(server, drawnColor);
             activeServer = null;
         }
     }
 
-    private static void reveal(MinecraftServer server) {
-        DyeColor color = drawnColor;
+    // Eliminates a color right away. Also used by /colorapocalypse destroy, which leaves the pool alone.
+    public static void reveal(MinecraftServer server, DyeColor color) {
         int chunkCount = DestructionQueue.start(color, server);
         CushionDestroyer.destroy(color, server);
         int mobsKilled = Config.MOB_KILL_ENABLED.get() ? MobDestroyer.kill(color, server) : 0;

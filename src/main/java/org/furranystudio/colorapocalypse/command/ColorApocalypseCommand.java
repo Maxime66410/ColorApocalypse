@@ -2,12 +2,13 @@
  * File: ColorApocalypseCommand.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -19,6 +20,7 @@ import org.furranystudio.colorapocalypse.Config;
 import org.furranystudio.colorapocalypse.color.ColorPoolData;
 import org.furranystudio.colorapocalypse.settings.SettingsRegistry;
 import org.furranystudio.colorapocalypse.timer.AutoTrigger;
+import org.furranystudio.colorapocalypse.timer.RouletteSequence;
 
 import java.util.Set;
 
@@ -35,6 +37,7 @@ public final class ColorApocalypseCommand {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("start")
                     .executes(ColorApocalypseCommand::runStart))
+                .then(destroyCommand())
                 .then(Commands.literal("status")
                     .executes(ColorApocalypseCommand::runStatus))
                 .then(Commands.literal("reset")
@@ -52,6 +55,18 @@ public final class ColorApocalypseCommand {
 
     private static int runStart(CommandContext<CommandSourceStack> context) {
         return AutoTrigger.trigger(context.getSource().getServer()) ? 1 : 0;
+    }
+
+    // One literal per color, so the game handles completion and rejects unknown names by itself.
+    private static LiteralArgumentBuilder<CommandSourceStack> destroyCommand() {
+        LiteralArgumentBuilder<CommandSourceStack> destroy = Commands.literal("destroy");
+        for (DyeColor color : DyeColor.values()) {
+            destroy.then(Commands.literal(color.getName()).executes(context -> {
+                RouletteSequence.reveal(context.getSource().getServer(), color);
+                return 1;
+            }));
+        }
+        return destroy;
     }
 
     private static int runStatus(CommandContext<CommandSourceStack> context) {

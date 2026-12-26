@@ -32,6 +32,7 @@ Which block/mob/item belongs to which color isn't hardcoded from a fixed list it
 | Command | Description |
 |---|---|
 | `/colorapocalypse start` | Manually triggers the wheel immediately |
+| `/colorapocalypse destroy <color>` | Eliminates a color immediately, without spinning the wheel or removing it from the pool |
 | `/colorapocalypse status` | Shows the time remaining until the next automatic draw |
 | `/colorapocalypse reset` | Resets the list of available colors |
 | `/colorapocalypse pause` | Toggles the automatic timer on/off |
