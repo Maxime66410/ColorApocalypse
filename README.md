@@ -32,6 +32,7 @@ Which block/mob/item belongs to which color isn't hardcoded from a fixed list it
 | Command | Description |
 |---|---|
 | `/colorapocalypse start` | Manually triggers the wheel immediately |
+| `/colorapocalypse destroy <color>` | Eliminates a color immediately, without spinning the wheel or removing it from the pool |
 | `/colorapocalypse status` | Shows the time remaining until the next automatic draw |
 | `/colorapocalypse reset` | Resets the list of available colors |
 | `/colorapocalypse pause` | Toggles the automatic timer on/off |
@@ -54,9 +55,9 @@ Which block/mob/item belongs to which color isn't hardcoded from a fixed list it
 
 - **Platforms:** Forge, Fabric/Quilt, NeoForge
 - **Minecraft:** 26.2
-- **Forge:** 65.1.2
-- **Fabric Loader:** 0.19.4 / **Fabric API:** 0.158.0+26.2
-- **NeoForge:** 26.2.0.67
+- **Forge:** 65.1.10
+- **Fabric Loader:** 0.20.1 / **Fabric API:** 0.161.2+26.2
+- **NeoForge:** 26.2.0.95
 
 All three loaders build from the same shared codebase (`src/`), with a small loader-specific bootstrap package each (`org.furranystudio.colorapocalypse.forge` / `.fabric` / `.neoforge`). Everything else, block/mob/item color detection, destruction logic, the roulette timing, settings, is identical across all of them.
 
@@ -70,7 +71,7 @@ gradle -p fabric build
 gradle -p neoforge build
 ```
 
-Requires Gradle 9.7+ and a JDK 17+ to run Gradle itself (the mod targets Java 25). The Fabric and NeoForge builds specifically need Gradle running on a JDK 25.
+Requires Gradle 9.9+ and a JDK 17+ to run Gradle itself (the mod targets Java 25). The Fabric and NeoForge builds specifically need Gradle running on a JDK 25.
 
 ## Disclosures Contains AI-generated content
 AI-generated text for translations from DeepL

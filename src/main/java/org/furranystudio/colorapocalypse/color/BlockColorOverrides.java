@@ -2,7 +2,7 @@
  * File: BlockColorOverrides.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
@@ -14,8 +14,10 @@ import org.furranystudio.colorapocalypse.Colorapocalypse;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Loads {@code block_colors.json} the hand-edited overrides that win over the MapColor guess. */
@@ -25,14 +27,15 @@ public final class BlockColorOverrides {
     // Strips /* ... */ block comments before parsing, since standard JSON (and Gson, even in lenient mode) doesn't support comments at all, or maybe i'm a dumb ?
     private static final Pattern BLOCK_COMMENT = Pattern.compile("/\\*.*?\\*/", Pattern.DOTALL);
 
-    private final Map<String, DyeColor> colorByBlockId;
+    // A block can be listed under several colors, in file order.
+    private final Map<String, Set<DyeColor>> colorsByBlockId;
 
-    private BlockColorOverrides(Map<String, DyeColor> colorByBlockId) {
-        this.colorByBlockId = colorByBlockId;
+    private BlockColorOverrides(Map<String, Set<DyeColor>> colorsByBlockId) {
+        this.colorsByBlockId = colorsByBlockId;
     }
 
     public static BlockColorOverrides load() {
-        Map<String, DyeColor> byBlockId = new HashMap<>();
+        Map<String, Set<DyeColor>> byBlockId = new HashMap<>();
 
         try (InputStream stream = openResource()) {
             if (stream == null) {
@@ -53,7 +56,7 @@ public final class BlockColorOverrides {
                     continue;
                 }
                 for (String blockId : entry.getValue()) {
-                    byBlockId.put(blockId, color);
+                    byBlockId.computeIfAbsent(blockId, id -> new LinkedHashSet<>()).add(color);
                 }
             }
         } catch (Exception e) {
@@ -64,12 +67,12 @@ public final class BlockColorOverrides {
         return new BlockColorOverrides(byBlockId);
     }
 
-    public DyeColor get(String blockId) {
-        return colorByBlockId.get(blockId);
+    public Set<DyeColor> get(String blockId) {
+        return colorsByBlockId.getOrDefault(blockId, Set.of());
     }
 
     public boolean contains(String blockId) {
-        return colorByBlockId.containsKey(blockId);
+        return colorsByBlockId.containsKey(blockId);
     }
 
     private static InputStream openResource() {

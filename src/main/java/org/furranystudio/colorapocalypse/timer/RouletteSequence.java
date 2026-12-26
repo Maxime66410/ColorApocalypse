@@ -2,7 +2,7 @@
  * File: RouletteSequence.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.timer;
 
@@ -147,13 +147,13 @@ public final class RouletteSequence {
         }
 
         if (ticksInPhase >= SPIN_TICKS) {
-            reveal(server);
+            reveal(server, drawnColor);
             activeServer = null;
         }
     }
 
-    private static void reveal(MinecraftServer server) {
-        DyeColor color = drawnColor;
+    // Eliminates a color right away. Also used by /colorapocalypse destroy, which leaves the pool alone.
+    public static void reveal(MinecraftServer server, DyeColor color) {
         int chunkCount = DestructionQueue.start(color, server);
         int mobsKilled = Config.MOB_KILL_ENABLED.get() ? MobDestroyer.kill(color, server) : 0;
         int itemsDestroyed = Config.ITEM_DESTROY_ENABLED.get() ? ItemDestroyer.destroy(color, server) : 0;

@@ -2,7 +2,7 @@
  * File: RouletteSpinPacket.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-27
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.network;
 
@@ -35,12 +35,12 @@ public record RouletteSpinPacket(DyeColor color, int durationTicks) implements C
     }
 
     public static void encode(RouletteSpinPacket msg, FriendlyByteBuf buf) {
-        buf.writeEnum(msg.color());
+        DyeColor.STREAM_CODEC.encode(buf, msg.color());
         buf.writeVarInt(msg.durationTicks());
     }
 
     public static RouletteSpinPacket decode(FriendlyByteBuf buf) {
-        return new RouletteSpinPacket(buf.readEnum(DyeColor.class), buf.readVarInt());
+        return new RouletteSpinPacket(DyeColor.STREAM_CODEC.decode(buf), buf.readVarInt());
     }
 
     public void apply() {

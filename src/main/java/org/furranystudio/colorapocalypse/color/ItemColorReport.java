@@ -2,12 +2,11 @@
  * File: ItemColorReport.java
  * Author: Maxime66410
  * Created: 2026-08-24
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import org.furranystudio.colorapocalypse.Colorapocalypse;
 import org.furranystudio.colorapocalypse.Platform;
@@ -33,8 +32,7 @@ public final class ItemColorReport {
 
         for (Item item : BuiltInRegistries.ITEM) {
             total++;
-            DyeColor color = ItemColorResolver.resolve(item);
-            if (color == null) {
+            if (ItemColorResolver.resolve(item).isEmpty()) {
                 unresolved.add(String.valueOf(BuiltInRegistries.ITEM.getKey(item)));
             }
         }
