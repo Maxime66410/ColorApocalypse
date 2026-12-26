@@ -54,10 +54,10 @@ Which block/mob/item belongs to which color isn't hardcoded from a fixed list it
 ## Technical details
 
 - **Platforms:** Forge, Fabric/Quilt, NeoForge
-- **Minecraft:** 26.4
-- **Forge:** 67.0.8
-- **Fabric Loader:** 0.20.1 / **Fabric API:** 0.169.4+26.4
-- **NeoForge:** 26.4.0.34-beta
+- **Minecraft:** 26.4 and 26.4.1
+- **Forge:** 67.0.8 (26.4) / 68.0.2 (26.4.1)
+- **Fabric Loader:** 0.20.1 / **Fabric API:** 0.169.4+26.4 / 0.170.1+26.4.1
+- **NeoForge:** 26.4.0.34-beta (26.4) / 26.4.1.7-beta (26.4.1)
 
 All three loaders build from the same shared codebase (`src/`), with a small loader-specific bootstrap package each (`org.furranystudio.colorapocalypse.forge` / `.fabric` / `.neoforge`). Everything else, block/mob/item color detection, destruction logic, the roulette timing, settings, is identical across all of them.
 
