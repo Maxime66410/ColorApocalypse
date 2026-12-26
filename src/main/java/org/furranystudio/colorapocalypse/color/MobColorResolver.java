@@ -2,7 +2,7 @@
  * File: MobColorResolver.java
  * Author: Maxime66410
  * Created: 2026-08-24
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
@@ -25,8 +25,10 @@ import net.minecraft.world.entity.monster.Shulker;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Set;
+
 /**
- * Resolves the DyeColor a mob "belongs to", if any. Sheep, wolves, llamas, tropical fish and shulkers have a real per-instance color read straight off the entity. Cats, cows, frogs, horses, pandas, rabbits and parrots have variants instead of a color,
+ * Resolves the DyeColors a mob "belongs to", if any. Sheep, wolves, llamas, tropical fish and shulkers have a real per-instance color read straight off the entity. Cats, cows, frogs, horses, pandas, rabbits and parrots have variants instead of a color,
  * we just take the first color name found in the variant's id (example "dark_brown" -> BROWN, "red_blue" -> RED), so plenty of their variants (tabby, siamese, temperate...) simply won't match anything.
  * Every other mob only counts if it's listed in {@code entity_colors.json}.
  */
@@ -37,8 +39,8 @@ public final class MobColorResolver {
     private MobColorResolver() {
     }
 
-    public static DyeColor resolve(Entity entity) {
-        return switch (entity) {
+    public static Set<DyeColor> resolve(Entity entity) {
+        DyeColor color = switch (entity) {
             case Sheep sheep -> sheep.getColor();
             case Wolf wolf -> wolf.isTame() ? wolf.getCollarColor() : DyeColor.GRAY;
             case Llama llama -> resolveLlamaColor(llama);
@@ -51,8 +53,12 @@ public final class MobColorResolver {
             case Cat cat -> colorFromHolder(cat.getVariant());
             case Cow cow -> colorFromHolder(cow.getVariant());
             case Frog frog -> colorFromHolder(frog.getVariant());
-            default -> OVERRIDES.get(String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())));
+            default -> null;
         };
+        if (color != null) {
+            return Set.of(color);
+        }
+        return OVERRIDES.get(String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())));
     }
 
     private static DyeColor colorFromHolder(Holder<?> variant) {

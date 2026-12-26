@@ -2,7 +2,7 @@
  * File: InventoryItemDestroyer.java
  * Author: Maxime66410
  * Created: 2026-08-24
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
@@ -26,7 +26,7 @@ public final class InventoryItemDestroyer {
             Inventory inventory = player.getInventory();
             for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
                 ItemStack stack = inventory.getItem(slot);
-                if (!stack.isEmpty() && ItemColorResolver.resolve(stack.getItem()) == color) {
+                if (!stack.isEmpty() && ItemColorResolver.resolve(stack.getItem()).contains(color)) {
                     inventory.setItem(slot, ItemStack.EMPTY);
                     destroyed++;
                 }
@@ -34,7 +34,7 @@ public final class InventoryItemDestroyer {
 
             for (EquipmentSlot slot : EquipmentSlot.VALUES) {
                 ItemStack stack = player.getItemBySlot(slot);
-                if (!stack.isEmpty() && ItemColorResolver.resolve(stack.getItem()) == color) {
+                if (!stack.isEmpty() && ItemColorResolver.resolve(stack.getItem()).contains(color)) {
                     player.setItemSlot(slot, ItemStack.EMPTY);
                     destroyed++;
                 }

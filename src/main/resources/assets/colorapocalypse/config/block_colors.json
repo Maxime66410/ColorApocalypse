@@ -380,7 +380,9 @@
     "minecraft:lime_concrete_stairs",
     "minecraft:lime_wool_slab",
     "minecraft:lime_wool_stairs",
-    "minecraft:lime_stained_glass_pane"
+    "minecraft:lime_stained_glass_pane",
+    "minecraft:bamboo",
+    "minecraft:bamboo_block"
   ],
   "pink": [
     "minecraft:cherry_sapling",
@@ -1020,7 +1022,15 @@
     "minecraft:green_concrete_stairs",
     "minecraft:green_wool_slab",
     "minecraft:green_wool_stairs",
-    "minecraft:green_stained_glass_pane"
+    "minecraft:green_stained_glass_pane",
+    "minecraft:oak_leaves",
+    "minecraft:spruce_leaves",
+    "minecraft:birch_leaves",
+    "minecraft:jungle_leaves",
+    "minecraft:acacia_leaves",
+    "minecraft:dark_oak_leaves",
+    "minecraft:azalea_leaves",
+    "minecraft:flowering_azalea_leaves"
   ],
   "red": [
     "minecraft:crimson_button",

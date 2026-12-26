@@ -25,10 +25,12 @@ import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 /**
- * Buckets every block into a {@link DyeColor}. {@code block_colors.json} wins when it lists a
+ * Buckets every block into one or more {@link DyeColor}s. {@code block_colors.json} wins when it lists a
  * block, otherwise falls back to a {@link MapColor}-based guess. Writes a report of new/divergent
  * blocks so the JSON can be kept up to date.
  */
@@ -38,7 +40,7 @@ public final class ColorBlockRegistry {
         .resolve("colorapocalypse").resolve("cache").resolve("block_color_report.txt");
 
     private static final Map<DyeColor, List<Block>> BLOCKS_BY_COLOR = new EnumMap<>(DyeColor.class);
-    private static final Map<Block, DyeColor> COLOR_BY_BLOCK = new LinkedHashMap<>();
+    private static final Map<Block, Set<DyeColor>> COLORS_BY_BLOCK = new LinkedHashMap<>();
 
     private ColorBlockRegistry() {
     }
@@ -58,18 +60,21 @@ public final class ColorBlockRegistry {
             DyeColor guessed = guessColor(block);
             String blockId = String.valueOf(BuiltInRegistries.BLOCK.getKey(block));
 
-            DyeColor override = overrides.get(blockId);
-            DyeColor finalColor = override != null ? override : guessed;
-            if (finalColor == null) {
-                continue;
-            }
-            if (override == null) {
+            Set<DyeColor> colors = overrides.get(blockId);
+            if (colors.isEmpty()) {
+                if (guessed == null) {
+                    continue;
+                }
                 newBlocks.put(blockId, guessed);
-            } else if (guessed != null && override != guessed) {
-                divergences.put(blockId, "json=" + override.getName() + ", guess=" + guessed.getName());
+                colors = Set.of(guessed);
+            } else if (guessed != null && !colors.contains(guessed)) {
+                String names = colors.stream().map(DyeColor::getName).collect(Collectors.joining("+"));
+                divergences.put(blockId, "json=" + names + ", guess=" + guessed.getName());
             }
-            BLOCKS_BY_COLOR.get(finalColor).add(block);
-            COLOR_BY_BLOCK.put(block, finalColor);
+            for (DyeColor color : colors) {
+                BLOCKS_BY_COLOR.get(color).add(block);
+            }
+            COLORS_BY_BLOCK.put(block, colors);
         }
 
         writeReport(newBlocks, divergences);
@@ -79,8 +84,8 @@ public final class ColorBlockRegistry {
         return BLOCKS_BY_COLOR.getOrDefault(color, List.of());
     }
 
-    public static DyeColor getColorFor(Block block) {
-        return COLOR_BY_BLOCK.get(block);
+    public static Set<DyeColor> getColorsFor(Block block) {
+        return COLORS_BY_BLOCK.getOrDefault(block, Set.of());
     }
 
     public static Map<DyeColor, List<Block>> getAll() {

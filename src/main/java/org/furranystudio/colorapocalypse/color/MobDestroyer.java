@@ -2,7 +2,7 @@
  * File: MobDestroyer.java
  * Author: Maxime66410
  * Created: 2026-08-24
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
@@ -16,7 +16,7 @@ import net.minecraft.world.item.DyeColor;
 import java.util.ArrayList;
 import java.util.List;
 
-// Kills every loaded mob whose resolved color matches the eliminated one.
+// Kills every loaded mob whose resolved colors include the eliminated one.
 public final class MobDestroyer {
 
     private MobDestroyer() {
@@ -31,7 +31,7 @@ public final class MobDestroyer {
                 if (!(entity instanceof LivingEntity living) || living instanceof Player) {
                     continue;
                 }
-                if (MobColorResolver.resolve(living) == color) {
+                if (MobColorResolver.resolve(living).contains(color)) {
                     toKill.add(living);
                 }
             }

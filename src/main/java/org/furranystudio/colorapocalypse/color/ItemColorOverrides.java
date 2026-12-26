@@ -2,7 +2,7 @@
  * File: ItemColorOverrides.java
  * Author: Maxime66410
  * Created: 2026-08-23
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
@@ -14,8 +14,10 @@ import org.furranystudio.colorapocalypse.Colorapocalypse;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Loads {@code item_colors.json}, the hand-curated color assignments for items with no color otherwise detected. */
@@ -24,14 +26,14 @@ public final class ItemColorOverrides {
     private static final String RESOURCE_PATH = "/assets/colorapocalypse/config/item_colors.json";
     private static final Pattern BLOCK_COMMENT = Pattern.compile("/\\*.*?\\*/", Pattern.DOTALL);
 
-    private final Map<String, DyeColor> colorByItemId;
+    private final Map<String, Set<DyeColor>> colorsByItemId;
 
-    private ItemColorOverrides(Map<String, DyeColor> colorByItemId) {
-        this.colorByItemId = colorByItemId;
+    private ItemColorOverrides(Map<String, Set<DyeColor>> colorsByItemId) {
+        this.colorsByItemId = colorsByItemId;
     }
 
     public static ItemColorOverrides load() {
-        Map<String, DyeColor> byItemId = new HashMap<>();
+        Map<String, Set<DyeColor>> byItemId = new HashMap<>();
 
         try (InputStream stream = openResource()) {
             if (stream == null) {
@@ -52,7 +54,7 @@ public final class ItemColorOverrides {
                     continue;
                 }
                 for (String itemId : entry.getValue()) {
-                    byItemId.put(itemId, color);
+                    byItemId.computeIfAbsent(itemId, id -> new LinkedHashSet<>()).add(color);
                 }
             }
         } catch (Exception e) {
@@ -63,8 +65,8 @@ public final class ItemColorOverrides {
         return new ItemColorOverrides(byItemId);
     }
 
-    public DyeColor get(String itemId) {
-        return colorByItemId.get(itemId);
+    public Set<DyeColor> get(String itemId) {
+        return colorsByItemId.getOrDefault(itemId, Set.of());
     }
 
     private static InputStream openResource() {

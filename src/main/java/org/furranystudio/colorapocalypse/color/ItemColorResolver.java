@@ -2,7 +2,7 @@
  * File: ItemColorResolver.java
  * Author: Maxime66410
  * Created: 2026-08-24
- * Last Modified: 2026-08-24
+ * Last Modified: 2026-12-26
  */
 package org.furranystudio.colorapocalypse.color;
 
@@ -12,9 +12,10 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 
 import java.util.Map;
+import java.util.Set;
 
 /**
- * Resolves the DyeColor an item "belongs to", if any. {@code item_colors.json} wins first then block items (wool, concrete, dyed banners...) fall back to their block's resolved color ({@link ColorBlockRegistry}).
+ * Resolves the DyeColors an item "belongs to", if any. {@code item_colors.json} wins first then block items (wool, concrete, dyed banners...) fall back to their block's resolved colors ({@link ColorBlockRegistry}).
  * Then plain items fall back to a color name found in their own id (dyes: "red_dye" -> RED), then tools/armor/ingots fall back to their material (iron/gold/diamond/netherite/copper/leather/chainmail/stone/wood, etc "iron_pickaxe" and "raw_iron" both -> LIGHT_GRAY).
  * Anything else has no color.
  */
@@ -38,18 +39,18 @@ public final class ItemColorResolver {
     private ItemColorResolver() {
     }
 
-    public static DyeColor resolve(Item item) {
+    public static Set<DyeColor> resolve(Item item) {
         String itemId = String.valueOf(BuiltInRegistries.ITEM.getKey(item));
 
-        DyeColor override = OVERRIDES.get(itemId);
-        if (override != null) {
-            return override;
+        Set<DyeColor> overrides = OVERRIDES.get(itemId);
+        if (!overrides.isEmpty()) {
+            return overrides;
         }
 
         if (item instanceof BlockItem blockItem) {
-            DyeColor blockColor = ColorBlockRegistry.getColorFor(blockItem.getBlock());
-            if (blockColor != null) {
-                return blockColor;
+            Set<DyeColor> blockColors = ColorBlockRegistry.getColorsFor(blockItem.getBlock());
+            if (!blockColors.isEmpty()) {
+                return blockColors;
             }
         }
 
@@ -58,15 +59,15 @@ public final class ItemColorResolver {
 
         DyeColor nameColor = DyeColorNames.firstMatch(path);
         if (nameColor != null) {
-            return nameColor;
+            return Set.of(nameColor);
         }
 
         for (String token : path.split("_")) {
             DyeColor materialColor = MATERIAL_COLORS.get(token);
             if (materialColor != null) {
-                return materialColor;
+                return Set.of(materialColor);
             }
         }
-        return null;
+        return Set.of();
     }
 }
